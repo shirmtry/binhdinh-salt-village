@@ -79,6 +79,12 @@ fn number(n: u32) -> String {
     out
 }
 
+impl Dataset {
+    pub fn parse(json: &str) -> serde_json::Result<Self> {
+        serde_json::from_str(json)
+    }
+}
+
 impl Village {
     pub fn card(&self) -> String {
         format!(

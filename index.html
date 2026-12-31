@@ -82,7 +82,7 @@
             <input type="text" id="f-name" required maxlength="80" placeholder="Nguyễn Văn A">
           </label>
           <label>Số điện thoại *
-            <input type="tel" id="f-phone" required pattern="[0-9 +.-]{8,15}" placeholder="09xxxxxxxx">
+            <input type="tel" id="f-phone" required pattern="[0-9 +.\-]{8,15}" placeholder="09xxxxxxxx">
           </label>
         </div>
         <div class="form-row">
@@ -122,6 +122,11 @@
       <p>Làng muối Bình Định – đồng hành cùng diêm dân sau mùa mưa lũ 2026 · Cập nhật: 09/11/2026</p>
     </div>
   </footer>
-  <script src="/app.js"></script>
+  <script type="module">
+    import init from "/app.js";
+    init().catch(() => {
+      document.querySelector("#village-list").textContent = "Không tải được WebAssembly. Vui lòng thử lại hoặc gọi HTK 0396241674.";
+    });
+  </script>
 </body>
 </html>

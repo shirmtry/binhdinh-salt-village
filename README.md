@@ -18,14 +18,14 @@ Tháng 11/2026, mưa lũ và bão số 9, số 10 đổ bộ Quy Nhơn – Phù 
 
 ## 🛠️ Công nghệ
 
-- **Vanilla JavaScript** (HTML + CSS + JS thuần, KHÔNG framework, KHÔNG build step)
+- **Rust và WebAssembly** xử lý dữ liệu, hiển thị, biểu mẫu và tương tác bàn phím. HTML và CSS giữ bố cục cũ.
 - `localStorage` cho form kết nối tiêu thụ
 - SVG thuần cho bản đồ
 - Deploy tĩnh trên **Vercel** (`cleanUrls`, `trailingSlash: false`)
 
 ## 🚀 Cách chạy local
 
-Không cần cài đặt gì. Mở trực tiếp `index.html`, hoặc chạy static server:
+Các tệp trình duyệt đã được biên dịch sẵn. Dùng máy chủ HTTP để tải WebAssembly và dữ liệu mẫu.
 
 ```bash
 npx serve .
@@ -33,19 +33,18 @@ npx serve .
 python -m http.server 8000
 ```
 
-Kiểm tra syntax JS: `node --check app.js`
+## Biên dịch và kiểm thử
 
-## 📁 Cấu trúc
+Dùng Rust stable và PowerShell. Mã nguồn nằm ở `src/lib.rs` và `src/browser.rs`. Mỗi lần thay đổi mã Rust cần chạy lại `build.ps1` để cập nhật `app.js` và `app_bg.wasm`.
 
+```powershell
+rustup target add wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version 0.2.132 --locked
+cargo test --locked
+./build.ps1
 ```
-index.html        # Trang chủ: vấn đề, 5 làng muối, lịch mùa vụ, bản đồ SVG, form kết nối
-about.html        # Giới thiệu + block Liên hệ HTK
-404.html          # Trang lỗi có hotline HTK
-style.css         # Responsive 375px + 1440px
-app.js            # Fetch mock.json, render, form localStorage, bản đồ SVG
-data/mock.json    # Dữ liệu mô phỏng – cập nhật 09/11/2026
-vercel.json       # {"cleanUrls":true,"trailingSlash":false}
-```
+
+Mở trang chủ. Kiểm tra lịch mặc định tháng 11, chọn một tháng khác, dùng phím Enter hoặc Space trên bản đồ rồi thử thêm và xóa một đăng ký sau khi tải lại trang. Danh sách tiếp tục dùng khóa `htk_salt_village_connections_2026` trên chính trình duyệt đó. Nếu dữ liệu cũ hỏng, ứng dụng báo lỗi và giữ nguyên bản ghi để tránh mất dữ liệu.
 
 ## 🔗 Deploy
 
